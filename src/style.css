@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Element Plus 深色主题 ============ */
+@import "element-plus/theme-chalk/dark/css-vars.css";
+
+/* ============ 设计令牌（工业终端美学）============ */
+:root {
+  --app-bg: #0a0d12;
+  --app-surface: #131820;
+  --app-surface-2: #1c2330;
+  --app-border: #2a323d;
+  --app-border-soft: #1f2731;
+  --app-text: #e6edf3;
+  --app-text-muted: #7d8590;
+  --app-text-dim: #565f6d;
+  --app-amber: #f59e0b;
+  --app-amber-soft: rgba(245, 158, 11, 0.12);
+  --app-blue: #3b82f6;
+  --app-green: #10b981;
+  --app-red: #ef4444;
+
+  /* 覆盖 Element Plus 深色变量 */
+  --el-color-primary: #f59e0b;
+  --el-color-primary-light-3: #fbbf24;
+  --el-color-primary-light-5: #f59e0b;
+  --el-color-primary-light-7: rgba(245, 158, 11, 0.5);
+  --el-color-primary-light-8: rgba(245, 158, 11, 0.32);
+  --el-color-primary-light-9: rgba(245, 158, 11, 0.16);
+  --el-color-primary-dark-2: #d97706;
+
+  --el-bg-color: #131820;
+  --el-bg-color-page: #0a0d12;
+  --el-bg-color-overlay: #1c2330;
+
+  --el-text-color-primary: #e6edf3;
+  --el-text-color-regular: #b8c0cc;
+  --el-text-color-secondary: #7d8590;
+  --el-text-color-placeholder: #565f6d;
+
+  --el-border-color: #2a323d;
+  --el-border-color-light: #2a323d;
+  --el-border-color-lighter: #1f2731;
+  --el-border-color-extra-light: #1a2029;
+
+  --el-fill-color: #1c2330;
+  --el-fill-color-light: #161c25;
+  --el-fill-color-lighter: #131820;
+  --el-fill-color-blank: #131820;
+
+  --el-mask-color: rgba(10, 13, 18, 0.8);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 技术网格背景 + 噪点 */
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+/* ============ 全局组件样式 ============ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--app-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--app-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-amber);
+}
+
+/* Element Plus 组件深色风格微调 */
+.el-card {
+  --el-card-bg-color: var(--app-surface);
+  --el-card-border-color: var(--app-border-soft);
+  border-radius: 6px;
+}
+.el-button--primary {
+  --el-button-bg-color: var(--app-amber);
+  --el-button-border-color: var(--app-amber);
+  --el-button-hover-bg-color: var(--el-color-primary-light-3);
+  --el-button-hover-border-color: var(--el-color-primary-light-3);
+  --el-button-active-bg-color: var(--el-color-primary-dark-2);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.el-button--default {
+  --el-button-bg-color: var(--app-surface-2);
+  --el-button-border-color: var(--app-border);
+  --el-button-text-color: var(--app-text);
+  --el-button-hover-bg-color: var(--app-surface-2);
+  --el-button-hover-text-color: var(--app-amber);
+  --el-button-hover-border-color: var(--app-amber);
+}
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background-color: var(--app-bg) !important;
+  box-shadow: 0 0 0 1px var(--app-border) inset !important;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--app-amber) inset !important;
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--app-amber) inset, 0 0 0 3px var(--app-amber-soft) inset !important;
+}
+.el-drawer {
+  --el-drawer-bg-color: var(--app-surface);
+}
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--app-surface-2);
+  --el-table-border-color: var(--app-border-soft);
+  --el-table-row-hover-bg-color: rgba(245, 158, 11, 0.05);
+}
+.el-tag {
+  border-radius: 3px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+.el-pagination {
+  --el-pagination-button-bg-color: var(--app-surface);
+  --el-pagination-hover-color: var(--app-amber);
+}
+
+/* ============ 通用工具类 ============ */
+.font-display {
+  font-family: "Chakra Petch", sans-serif;
+}
+.font-mono {
+  font-family: "IBM Plex Mono", monospace;
+}
+
+/* 工业徽标 - 编号标签条 */
+.code-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--app-amber);
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 2px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+/* 卡片悬停效果 */
+.hover-card {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-card:hover {
+  border-color: rgba(245, 158, 11, 0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(245, 158, 11, 0.2);
+}
+
+/* 数据网格背景 */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 158, 11, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 错峰渐入动画延迟 */
+.stagger > * {
+  animation: fadeUp 0.5s ease-out both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.16s; }
+.stagger > *:nth-child(5) { animation-delay: 0.2s; }
+.stagger > *:nth-child(6) { animation-delay: 0.24s; }
+.stagger > *:nth-child(7) { animation-delay: 0.28s; }
+.stagger > *:nth-child(8) { animation-delay: 0.32s; }
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 扫描线效果（用于比对页面） */
+.scan-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.15) 50%,
+    transparent 100%
+  );
+  height: 30%;
+  animation: scan 2s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
