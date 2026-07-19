@@ -71,7 +71,12 @@ async function handleDelete() {
     await ElMessageBox.confirm(
       `确认删除备件 ${material.value.code}？`,
       '删除确认',
-      { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' },
+      {
+        type: 'warning',
+        confirmButtonText: '删除',
+        cancelButtonText: '取消',
+        center: true,
+      },
     )
     await api.deleteMaterial(material.value.id)
     ElMessage.success('已删除')
@@ -95,7 +100,12 @@ async function setPrimary(photoId: number) {
 async function deletePhoto(photoId: number) {
   if (!material.value) return
   try {
-    await ElMessageBox.confirm('确认删除该照片？', '提示', { type: 'warning' })
+    await ElMessageBox.confirm('确认删除该照片？', '提示', {
+      type: 'warning',
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      center: true,
+    })
     await api.deletePhoto(material.value.id, photoId)
     await load()
     ElMessage.success('已删除')

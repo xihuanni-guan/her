@@ -118,7 +118,12 @@ async function handleSave() {
 async function deletePhoto(photoId: number) {
   if (!currentMaterial.value) return
   try {
-    await ElMessageBox.confirm('确认删除该照片？', '提示', { type: 'warning' })
+    await ElMessageBox.confirm('确认删除该照片？', '提示', {
+      type: 'warning',
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      center: true,
+    })
     await api.deletePhoto(currentMaterial.value.id, photoId)
     currentMaterial.value = await api.getMaterial(currentMaterial.value.id)
     ElMessage.success('已删除')

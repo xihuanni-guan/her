@@ -69,7 +69,12 @@ async function handleDelete(id: number, code: string) {
     await ElMessageBox.confirm(
       `确认删除备件 ${code}？关联的照片与特征将一并删除。`,
       '删除确认',
-      { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' },
+      {
+        type: 'warning',
+        confirmButtonText: '删除',
+        cancelButtonText: '取消',
+        center: true,
+      },
     )
     await api.deleteMaterial(id)
     ElMessage.success('已删除')
